@@ -1,0 +1,124 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-21T09:26:14.708Z",
+  "summary": "The implementation covers most core requirements including Internet Identity authentication, skills catalog with 100+ skills, XP/leveling system, dashboard, skill learning screens, profile page, and UI design with dark mode. However, several backend features are missing or incomplete: job readiness calculator, career path recommendation engine, certificate verification lookup, streak reset logic, and quiz data storage. The frontend uses mock data for many features that should be backend-driven (user profiles, job readiness, streaks, quiz questions). Image generation requirements (REQ-15, REQ-16, REQ-17) are referenced but not actually generated.",
+  "missing_requirements": [
+    {
+      "id": "REQ-5",
+      "requirement": "Create a job readiness percentage calculator that analyzes completed skills against predefined career paths",
+      "reason": "Backend has no implementation of job readiness calculation, career path definitions, or skill gap analysis. Frontend uses mock data (mockUserData.jobReadiness: 35) instead of actual backend calculations.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/pages/Dashboard.tsx"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "requirement": "Certificate verification lookup function",
+      "reason": "Backend has issueCertificate() and getCertificates() but no verifyCertificate() or lookupCertificateById() function to verify certificates by verification ID.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "requirement": "Career path recommendation engine that suggests next skills based on progress and job readiness gaps",
+      "reason": "Backend has no recommendation logic. Frontend Dashboard shows 'first 3 beginner skills' as recommendations instead of personalized recommendations based on completed skills, career goals, and readiness gaps.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/pages/Dashboard.tsx"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Daily streak counter that increments on consecutive days and resets if user misses a day",
+      "reason": "Backend UserProfile has dailyStreak and lastActivityTimestamp fields but no logic to increment streak, detect consecutive days, or reset on missed days. Frontend uses hardcoded streak value of 7.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/pages/Dashboard.tsx"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "requirement": "Overall platform completion percentage calculated across all skills",
+      "reason": "Backend tracks per-skill progress but has no function to calculate overall platform completion percentage. Frontend calculates it client-side using mock data (completedSkills / totalSkills).",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/pages/Dashboard.tsx"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "requirement": "Quiz and assessment engine that stores quiz results and tracks weak areas",
+      "reason": "Backend has no quiz question data, no quiz result storage, and no weak area tracking. Frontend QuizAssessment uses mockQuestions instead of backend-sourced quiz data.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/pages/QuizAssessment.tsx"
+      ]
+    },
+    {
+      "id": "REQ-1",
+      "requirement": "User profiles created on first login with persistent data",
+      "reason": "Backend has registerUser() but no getUserProfile() function. Frontend cannot retrieve user profile data and uses mock data instead. No automatic profile creation on first login.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "requirement": "Generate hero background image (hero-bg.dim_1920x1080.png)",
+      "reason": "Image path is referenced in code but no evidence of actual image generation or file creation in frontend/public/assets/generated/.",
+      "evidence": [
+        "frontend/src/lib/assetPaths.ts",
+        "frontend/src/pages/LandingPage.tsx"
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "requirement": "Generate 5 skill domain icon illustrations",
+      "reason": "Image paths are referenced but no evidence of actual icon generation for ai-icon, software-icon, game-icon, security-icon, robotics-icon.",
+      "evidence": [
+        "frontend/src/lib/assetPaths.ts"
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "requirement": "Generate 5 badge illustrations for achievements",
+      "reason": "Badge image paths are referenced but no evidence of actual badge generation for beginner, intermediate, advanced, streak, and certified badges.",
+      "evidence": [
+        "frontend/src/lib/assetPaths.ts",
+        "frontend/src/pages/Profile.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [],
+  "confidence": 0.85,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/layout/Layout.tsx",
+    "frontend/src/components/layout/Navigation.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/assetPaths.ts",
+    "frontend/src/lib/initializeSkills.ts",
+    "frontend/src/lib/skillData.ts",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/Dashboard.tsx",
+    "frontend/src/pages/LandingPage.tsx",
+    "frontend/src/pages/Profile.tsx",
+    "frontend/src/pages/QuizAssessment.tsx",
+    "frontend/src/pages/SkillLearning.tsx",
+    "frontend/src/pages/SkillsCatalog.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

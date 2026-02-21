@@ -1,0 +1,439 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "SkillForge AI Frontend Implementation Plan",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Implement Internet Identity authentication with user registration flow and persistent session management",
+      "acceptanceCriteria": [
+        "Users can authenticate using Internet Identity",
+        "User profiles are created on first login",
+        "Authentication state persists across sessions",
+        "Authenticated users can access protected routes"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/lib/authClient.ts",
+          "operation": "modify",
+          "description": "Enhance authentication client to handle Internet Identity login, logout, and session persistence. Add methods to check authentication state and retrieve user principal."
+        },
+        {
+          "path": "frontend/src/contexts/AuthContext.tsx",
+          "operation": "create",
+          "description": "Create authentication context to manage global auth state, provide login/logout functions, store authenticated user data, and expose authentication status to all components."
+        },
+        {
+          "path": "frontend/src/components/auth/LoginButton.tsx",
+          "operation": "create",
+          "description": "Create login button component that triggers Internet Identity authentication flow and handles user registration on first login."
+        },
+        {
+          "path": "frontend/src/components/auth/ProtectedRoute.tsx",
+          "operation": "create",
+          "description": "Create protected route wrapper component that checks authentication status and redirects unauthenticated users to landing page."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap application with AuthContext provider and implement protected routes for authenticated pages (dashboard, skills, profile)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Create landing page with hero section, career paths preview, feature highlights, and Start Learning CTA",
+      "acceptanceCriteria": [
+        "Landing page displays hero section with platform tagline",
+        "Career paths for all 5 domains are visually previewed",
+        "Start Learning CTA is prominent and functional",
+        "Page design is modern and engaging"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/LandingPage.tsx",
+          "operation": "create",
+          "description": "Create landing page component with hero section featuring the tagline 'Learn. Build. Prove. Get Hired.', career paths preview grid displaying all 5 skill domains with generated icons (frontend/public/assets/generated/ai-icon.dim_256x256.png, frontend/public/assets/generated/software-icon.dim_256x256.png, frontend/public/assets/generated/game-icon.dim_256x256.png, frontend/public/assets/generated/security-icon.dim_256x256.png, frontend/public/assets/generated/robotics-icon.dim_256x256.png), key features overview (skill catalog, XP system, certificates), and prominent Start Learning button that triggers authentication or navigates to dashboard."
+        },
+        {
+          "path": "frontend/src/components/landing/HeroSection.tsx",
+          "operation": "create",
+          "description": "Create hero section component with background image using frontend/public/assets/generated/hero-bg.dim_1920x1080.png, platform tagline, subtitle describing the platform value proposition, and primary CTA button."
+        },
+        {
+          "path": "frontend/src/components/landing/CareerPathsPreview.tsx",
+          "operation": "create",
+          "description": "Create career paths preview component displaying a grid of 5 domain cards, each showing domain icon from frontend/public/assets/generated/, domain name, brief description, and sample skill count."
+        },
+        {
+          "path": "frontend/src/components/landing/FeaturesOverview.tsx",
+          "operation": "create",
+          "description": "Create features overview section highlighting gamified learning with XP system, comprehensive skill catalog with 100+ skills, verified certificates, and job readiness tracking."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for landing page at root path '/' and configure as default public route."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Build comprehensive dashboard displaying XP progress, daily streak, skill completion, job readiness meter, and recommended skills",
+      "acceptanceCriteria": [
+        "Dashboard shows XP level with visual progress bar",
+        "Daily streak is displayed prominently",
+        "Overall skill completion percentage is visible",
+        "Job readiness meter shows current percentage",
+        "Recommended skills section displays personalized suggestions",
+        "All metrics update in real-time based on user progress"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Dashboard.tsx",
+          "operation": "create",
+          "description": "Create dashboard page component that fetches user progress data from backend and displays overview cards for XP/level, daily streak, skill completion, and job readiness. Include recommended skills section below the metrics grid."
+        },
+        {
+          "path": "frontend/src/components/dashboard/XPLevelCard.tsx",
+          "operation": "create",
+          "description": "Create XP level display card showing current level, total XP earned, and visual progress bar indicating progress to next level using Tailwind CSS."
+        },
+        {
+          "path": "frontend/src/components/dashboard/DailyStreakCard.tsx",
+          "operation": "create",
+          "description": "Create daily streak counter card displaying current streak days with flame or calendar icon and motivational message."
+        },
+        {
+          "path": "frontend/src/components/dashboard/SkillCompletionCard.tsx",
+          "operation": "create",
+          "description": "Create skill completion card showing overall completion percentage across all skills with circular or linear progress indicator."
+        },
+        {
+          "path": "frontend/src/components/dashboard/JobReadinessMeter.tsx",
+          "operation": "create",
+          "description": "Create job readiness meter component displaying readiness percentage with visual gauge or bar, target role indication, and CTA to view skill gaps."
+        },
+        {
+          "path": "frontend/src/components/dashboard/RecommendedSkills.tsx",
+          "operation": "create",
+          "description": "Create recommended skills section displaying personalized skill suggestions as cards with skill title, difficulty badge, XP reward, and Start Learning button."
+        },
+        {
+          "path": "frontend/src/hooks/useUserProgress.ts",
+          "operation": "create",
+          "description": "Create custom hook to fetch and manage user progress data including XP, level, streak, completion percentage, and job readiness from backend."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add protected route for dashboard at '/dashboard' and set as default authenticated landing page."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Create skills catalog page with filtering by difficulty, domain, and popularity, displaying skill cards with metadata",
+      "acceptanceCriteria": [
+        "Skills catalog displays all skills as cards",
+        "Filters work for difficulty, domain, and popularity",
+        "Each card shows difficulty, duration, XP reward",
+        "Start Skill button navigates to the learning screen",
+        "Filtering updates the displayed skills in real-time"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/SkillsCatalog.tsx",
+          "operation": "create",
+          "description": "Create skills catalog page with filter sidebar showing difficulty levels (Beginner/Intermediate/Advanced), career domains (AI & Data Science, Software Development, Game Development, Cybersecurity, Robotics & IoT), and popularity sort options. Display filtered skills in a responsive grid layout."
+        },
+        {
+          "path": "frontend/src/components/skills/SkillCard.tsx",
+          "operation": "create",
+          "description": "Create skill card component displaying skill title, difficulty badge with color coding, estimated duration, XP reward value, brief description excerpt, and Start Skill button that navigates to learning screen."
+        },
+        {
+          "path": "frontend/src/components/skills/SkillFilters.tsx",
+          "operation": "create",
+          "description": "Create filter sidebar component with checkbox groups for difficulty levels and career domains, plus dropdown or radio buttons for popularity sorting. Use shadcn/ui components for consistent styling."
+        },
+        {
+          "path": "frontend/src/hooks/useSkills.ts",
+          "operation": "create",
+          "description": "Create custom hook to fetch all skills from backend using getAllSkills method, manage filter state, and apply client-side filtering by difficulty, category, and popularity."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add protected route for skills catalog at '/skills'."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Build interactive skill learning screens with lesson content, code editor, notes section, practice exercises, and quiz launcher",
+      "acceptanceCriteria": [
+        "Learning screen displays lesson content clearly",
+        "Code editor allows users to write and test code",
+        "Notes section saves user notes per skill",
+        "Practice exercises are interactive and submittable",
+        "Quiz button launches assessment interface",
+        "Completion status updates as users progress through sections"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/SkillLearning.tsx",
+          "operation": "create",
+          "description": "Create skill learning page with tabbed or accordion layout for micro lessons, practice exercises, mini project, and quiz sections. Fetch skill details using getSkillById backend method. Track completion of each section and call updateSkillProgress when user completes activities."
+        },
+        {
+          "path": "frontend/src/components/learning/LessonContent.tsx",
+          "operation": "create",
+          "description": "Create lesson content component supporting text and video formats, displaying lesson module title, description, and educational content with proper formatting."
+        },
+        {
+          "path": "frontend/src/components/learning/CodeEditor.tsx",
+          "operation": "create",
+          "description": "Create code editor component using a lightweight code editor library (Monaco Editor or CodeMirror), supporting syntax highlighting, code execution preview, and exercise submission."
+        },
+        {
+          "path": "frontend/src/components/learning/NotesSection.tsx",
+          "operation": "create",
+          "description": "Create notes section with textarea for users to write and save personal notes per skill. Store notes in local state or backend user profile."
+        },
+        {
+          "path": "frontend/src/components/learning/PracticeExercise.tsx",
+          "operation": "create",
+          "description": "Create practice exercise component displaying exercise instructions, input area for solutions, submit button, and feedback display for correct/incorrect answers."
+        },
+        {
+          "path": "frontend/src/components/learning/QuizLauncher.tsx",
+          "operation": "create",
+          "description": "Create quiz launcher button component that navigates to the quiz assessment screen when clicked, passing skill context."
+        },
+        {
+          "path": "frontend/src/components/learning/ProgressTracker.tsx",
+          "operation": "create",
+          "description": "Create progress tracker component showing completion status for lessons, exercises, project, and quiz with checkmarks and percentage indicator."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add protected route for skill learning at '/skills/:skillId/learn'."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Create user profile page displaying completed skills, earned badges, certificates, and portfolio link",
+      "acceptanceCriteria": [
+        "Profile page lists all completed skills with dates",
+        "Badges are displayed with visual icons",
+        "Certificates are viewable with verification IDs",
+        "Portfolio section showcases user achievements",
+        "Profile is accessible to authenticated users"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Profile.tsx",
+          "operation": "create",
+          "description": "Create profile page displaying user information header, completed skills list with completion dates, badges section showing earned achievement badges using frontend/public/assets/generated/badge-beginner.dim_128x128.png, frontend/public/assets/generated/badge-intermediate.dim_128x128.png, frontend/public/assets/generated/badge-advanced.dim_128x128.png, frontend/public/assets/generated/badge-streak.dim_128x128.png, frontend/public/assets/generated/badge-certified.dim_128x128.png, certificates section with verification IDs, and portfolio link for sharing achievements."
+        },
+        {
+          "path": "frontend/src/components/profile/CompletedSkillsList.tsx",
+          "operation": "create",
+          "description": "Create completed skills list component displaying skills in card or list format with skill name, completion date, difficulty badge, and XP earned."
+        },
+        {
+          "path": "frontend/src/components/profile/BadgesDisplay.tsx",
+          "operation": "create",
+          "description": "Create badges display component showing earned badges with visual icons from frontend/public/assets/generated/, badge names, and unlock descriptions. Use grid layout for badge collection."
+        },
+        {
+          "path": "frontend/src/components/profile/CertificatesSection.tsx",
+          "operation": "create",
+          "description": "Create certificates section displaying earned certificates with skill name, issue date, unique verification ID, and view/download options. Fetch certificates using getCertificates backend method."
+        },
+        {
+          "path": "frontend/src/components/profile/PortfolioLink.tsx",
+          "operation": "create",
+          "description": "Create portfolio link section with shareable public URL displaying user achievements, copy-to-clipboard functionality, and social sharing options."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add protected route for profile page at '/profile'."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Implement quiz and assessment interface with question presentation, scoring, weak area detection, and XP rewards",
+      "acceptanceCriteria": [
+        "Quiz interface presents questions for each skill",
+        "Scoring system calculates results accurately",
+        "Weak areas are identified based on incorrect answers",
+        "Quiz results are stored in user progress",
+        "XP is awarded upon quiz completion"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/QuizAssessment.tsx",
+          "operation": "create",
+          "description": "Create quiz assessment page displaying questions sequentially or all at once, supporting multiple-choice and coding challenge question types. Calculate score on submission and display results with weak areas identified."
+        },
+        {
+          "path": "frontend/src/components/quiz/QuestionCard.tsx",
+          "operation": "create",
+          "description": "Create question card component displaying question text, answer options for multiple-choice, or code input for coding challenges. Support answer selection and validation."
+        },
+        {
+          "path": "frontend/src/components/quiz/QuizResults.tsx",
+          "operation": "create",
+          "description": "Create quiz results component showing final score, correct/incorrect breakdown, weak areas highlighted, XP earned display, and option to retry or continue learning."
+        },
+        {
+          "path": "frontend/src/components/quiz/QuizProgress.tsx",
+          "operation": "create",
+          "description": "Create quiz progress indicator showing current question number, total questions, and progress bar during quiz completion."
+        },
+        {
+          "path": "frontend/src/hooks/useQuiz.ts",
+          "operation": "create",
+          "description": "Create custom hook to manage quiz state including current question, user answers, score calculation, and submission logic. Integrate with backend to store quiz results."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add protected route for quiz assessment at '/skills/:skillId/quiz'."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Design entire UI with dark mode theme, smooth animations, gamified elements, professional layout, and minimalist aesthetic",
+      "acceptanceCriteria": [
+        "Dark mode theme is applied consistently across all pages",
+        "Animations enhance user experience without being distracting",
+        "Gamification elements (XP bars, streaks, badges) are visually engaging",
+        "Professional layout maintains clarity and usability",
+        "Minimalist design uses whitespace effectively",
+        "Visual identity is cohesive throughout the platform"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define dark mode color palette with custom CSS variables for primary, secondary, accent, background, surface, and text colors. Add global animation classes for smooth transitions and gamification effects (pulse, glow, bounce). Set up base typography with clear hierarchy and ample whitespace."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Configure dark mode theme in Tailwind config with custom color palette matching Duolingo gamification, Coursera professionalism, and GitHub minimalism. Add custom animation utilities for progress bars, streaks, badges, and hover effects. Extend spacing and typography scales for consistent layout."
+        },
+        {
+          "path": "frontend/src/components/ui/ProgressBar.tsx",
+          "operation": "create",
+          "description": "Create reusable progress bar component with smooth fill animation, customizable colors, percentage display, and gamified visual effects."
+        },
+        {
+          "path": "frontend/src/components/ui/Badge.tsx",
+          "operation": "create",
+          "description": "Create badge component for displaying difficulty levels, categories, and status labels with consistent styling and color coding."
+        },
+        {
+          "path": "frontend/src/components/ui/Card.tsx",
+          "operation": "create",
+          "description": "Create card component with dark mode styling, subtle shadows, hover effects, and consistent padding for use across dashboard, skills, and profile pages."
+        },
+        {
+          "path": "frontend/src/components/layout/Layout.tsx",
+          "operation": "create",
+          "description": "Create main layout component with navigation header, sidebar for authenticated pages, and footer. Apply consistent spacing and dark mode theme."
+        },
+        {
+          "path": "frontend/src/components/layout/Navigation.tsx",
+          "operation": "create",
+          "description": "Create navigation component with links to dashboard, skills catalog, profile, and logout button. Show user avatar and XP level in header. Apply smooth transitions on hover."
+        }
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "summary": "Integrate hero background image into landing page hero section",
+      "acceptanceCriteria": [
+        "Hero background image is generated and placed in frontend/public/assets/generated/",
+        "Image fits the landing page hero section dimensions",
+        "Visual style matches the modern, professional aesthetic"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/landing/HeroSection.tsx",
+          "operation": "modify",
+          "description": "Reference the generated hero background image at frontend/public/assets/generated/hero-bg.dim_1920x1080.png as the background image for the hero section with proper positioning and overlay for text readability."
+        }
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "summary": "Integrate skill domain icon illustrations into career paths preview and skills catalog",
+      "acceptanceCriteria": [
+        "All 5 domain icons are generated and stored in frontend/public/assets/generated/",
+        "Icons are visually distinct and recognizable",
+        "Icons follow a consistent design style",
+        "Icons are used in the skills catalog and career paths sections"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/landing/CareerPathsPreview.tsx",
+          "operation": "modify",
+          "description": "Reference the generated domain icons at frontend/public/assets/generated/ai-icon.dim_256x256.png, frontend/public/assets/generated/software-icon.dim_256x256.png, frontend/public/assets/generated/game-icon.dim_256x256.png, frontend/public/assets/generated/security-icon.dim_256x256.png, and frontend/public/assets/generated/robotics-icon.dim_256x256.png for each career path card."
+        },
+        {
+          "path": "frontend/src/components/skills/SkillCard.tsx",
+          "operation": "modify",
+          "description": "Display appropriate domain icon from frontend/public/assets/generated/ on skill cards based on skill category."
+        }
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "summary": "Integrate achievement badge illustrations into profile page and achievement displays",
+      "acceptanceCriteria": [
+        "All 5 badge images are generated and stored in frontend/public/assets/generated/",
+        "Badges have a trophy or medal aesthetic",
+        "Each badge has distinct colors for easy recognition",
+        "Badges are displayed in user profiles and achievement sections"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/profile/BadgesDisplay.tsx",
+          "operation": "modify",
+          "description": "Reference the generated badge images at frontend/public/assets/generated/badge-beginner.dim_128x128.png, frontend/public/assets/generated/badge-intermediate.dim_128x128.png, frontend/public/assets/generated/badge-advanced.dim_128x128.png, frontend/public/assets/generated/badge-streak.dim_128x128.png, and frontend/public/assets/generated/badge-certified.dim_128x128.png to display earned achievement badges."
+        },
+        {
+          "path": "frontend/src/components/dashboard/DailyStreakCard.tsx",
+          "operation": "modify",
+          "description": "Reference frontend/public/assets/generated/badge-streak.dim_128x128.png when displaying streak milestones."
+        }
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "summary": "Ensure all generated images are properly stored and referenced as static assets throughout the application",
+      "acceptanceCriteria": [
+        "All generated images are stored in frontend/public/assets/generated/",
+        "Images are correctly referenced in components",
+        "Images load properly on their respective pages",
+        "Image paths follow the static asset convention"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/lib/assetPaths.ts",
+          "operation": "create",
+          "description": "Create asset paths utility module exporting constants for all generated image paths including hero background, domain icons, and achievement badges from frontend/public/assets/generated/. Use this module for consistent image references across components."
+        }
+      ]
+    }
+  ]
+}

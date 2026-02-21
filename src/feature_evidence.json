@@ -1,0 +1,176 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-user-authentication-system-using-internet-identity-that-allows-users-to-register-login-and-maintain-persistent-profiles-across-sessions",
+      "featureTitle": "Create a user authentication system using Internet Identity that allows users to register, login, and maintain persistent profiles across sessions",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-landing-page-with-a-hero-section-featuring-the-platform-tagline-learn-build-prove-get-hired-an-overview-of-career-paths-across-the-5-skill-domains-visual-preview-of-key-features-skill-catalog-xp-system-certificates-and-prominent-start-learning-call-to-action-button-that-navigates-to-the-dashboard-or-registration",
+      "featureTitle": "Create a landing page with a hero section featuring the platform tagline 'Learn. Build. Prove. Get Hired.', an overview of career paths across the 5 skill domains, visual preview of key features (skill catalog, XP system, certificates), and prominent 'Start Learning' call-to-action button that navigates to the dashboard or registration",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/LandingPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-comprehensive-dashboard-that-displays-user-s-current-xp-and-level-with-a-visual-progress-bar-daily-streak-counter-overall-skill-completion-percentage-job-readiness-meter-showing-percentage-toward-career-goals-and-a-section-showing-recommended-next-skills-to-learn",
+      "featureTitle": "Build a comprehensive dashboard that displays user's current XP and level with a visual progress bar, daily streak counter, overall skill completion percentage, job readiness meter showing percentage toward career goals, and a section showing recommended next skills to learn",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/Dashboard.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-skills-catalog-page-that-displays-all-available-skills-as-cards-with-filtering-options-by-difficulty-level-beginner-intermediate-advanced-career-domain-ai-data-science-software-development-game-development-cybersecurity-robotics-iot-and-popularity-each-skill-card-must-show-skill-title-difficulty-badge-estimated-duration-xp-reward-and-a-start-skill-button",
+      "featureTitle": "Create a skills catalog page that displays all available skills as cards with filtering options by difficulty level (Beginner/Intermediate/Advanced), career domain (AI & Data Science, Software Development, Game Development, Cybersecurity, Robotics & IoT), and popularity. Each skill card must show skill title, difficulty badge, estimated duration, XP reward, and a 'Start Skill' button",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/SkillsCatalog.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-interactive-skill-learning-screens-that-display-lesson-content-text-video-format-include-a-code-editor-section-for-practice-challenges-provide-a-notes-section-for-users-to-write-and-save-personal-notes-show-practice-exercises-with-interactive-submission-and-include-a-quiz-button-to-launch-skill-assessments-track-completion-of-each-section-and-update-user-progress",
+      "featureTitle": "Build interactive skill learning screens that display lesson content (text/video format), include a code editor section for practice challenges, provide a notes section for users to write and save personal notes, show practice exercises with interactive submission, and include a quiz button to launch skill assessments. Track completion of each section and update user progress",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/SkillLearning.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-user-profile-page-that-displays-all-completed-skills-with-completion-dates-earned-badges-and-achievements-organized-by-category-generated-certificates-with-verification-ids-and-download-options-and-a-public-portfolio-link-showing-the-user-s-skill-achievements",
+      "featureTitle": "Create a user profile page that displays all completed skills with completion dates, earned badges and achievements organized by category, generated certificates with verification IDs and download options, and a public portfolio link showing the user's skill achievements",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/Profile.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-quiz-and-assessment-engine-that-presents-multiple-choice-or-coding-challenge-questions-for-each-skill-calculates-scores-based-on-correct-answers-tracks-weak-areas-where-users-scored-poorly-stores-quiz-results-in-user-progress-data-and-awards-xp-upon-quiz-completion",
+      "featureTitle": "Implement a quiz and assessment engine that presents multiple-choice or coding challenge questions for each skill, calculates scores based on correct answers, tracks weak areas where users scored poorly, stores quiz results in user progress data, and awards XP upon quiz completion",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/QuizAssessment.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-design-the-entire-ui-with-a-modern-dark-mode-theme-smooth-animations-using-tailwind-css-gamified-elements-inspired-by-duolingo-progress-bars-streaks-rewards-professional-layout-inspired-by-coursera-clean-cards-structured-content-and-minimalist-aesthetic-inspired-by-github-profiles-clear-typography-ample-whitespace-ensure-consistent-visual-identity-across-all-pages",
+      "featureTitle": "Design the entire UI with a modern dark mode theme, smooth animations using Tailwind CSS, gamified elements inspired by Duolingo (progress bars, streaks, rewards), professional layout inspired by Coursera (clean cards, structured content), and minimalist aesthetic inspired by GitHub profiles (clear typography, ample whitespace). Ensure consistent visual identity across all pages",
+      "files": [
+        "frontend/src/components/layout/Layout.tsx",
+        "frontend/src/components/layout/Navigation.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-render-all-generated-images-hero-background-skill-domain-icons-and-achievement-badges-as-static-assets-stored-in-frontend-public-assets-generated-and-reference-them-appropriately-in-the-landing-page-skills-catalog-dashboard-and-profile-pages",
+      "featureTitle": "Render all generated images (hero background, skill domain icons, and achievement badges) as static assets stored in frontend/public/assets/generated/ and reference them appropriately in the landing page, skills catalog, dashboard, and profile pages",
+      "files": [
+        "frontend/src/lib/assetPaths.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-18"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

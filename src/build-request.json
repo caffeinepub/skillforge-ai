@@ -1,0 +1,413 @@
+{
+  "kind": "build_request",
+  "title": "Build SkillForge AI MVP - Complete Skill Learning Platform",
+  "projectName": "SkillForge AI",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a user authentication system using Internet Identity that allows users to register, login, and maintain persistent profiles across sessions",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "JWT authentication",
+          "User Service: Register/Login, JWT Auth, User profile"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can authenticate using Internet Identity",
+        "User profiles are created on first login",
+        "Authentication state persists across sessions",
+        "Authenticated users can access protected routes"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement a comprehensive skills catalog with 100+ skills organized across 5 domains: AI & Data Science (Python, NumPy, Pandas, Machine Learning, Deep Learning, NLP, Computer Vision, MLOps), Software Development (HTML/CSS, JavaScript, React, Node.js, Databases, APIs, System Design), Game Development (C++, Unity, Unreal, Physics engines, Multiplayer systems), Cybersecurity (Networking basics, Ethical hacking, Cryptography, Web security), and Robotics & IoT (Arduino, Sensors, Embedded C, IoT Systems). Each skill must include title, description, domain, difficulty level (beginner/intermediate/advanced), estimated duration, XP reward value, and content structure with micro lessons, practice exercises, mini project, skill quiz, and final challenge",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "🧠 Skill Domains (Phase 1 – 150 Skills)",
+          "📊 Skill Structure Model: Each skill contains: 1. Micro Lessons (5–10), 2. Practice Exercises, 3. Mini Project, 4. Skill Quiz, 5. Final Challenge, 6. XP reward"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend stores at least 100 skills across the 5 specified domains",
+        "Each skill includes all required metadata fields",
+        "Skills are categorized by difficulty level (beginner/intermediate/advanced)",
+        "Each skill contains structured learning content with lessons, exercises, project, quiz, and challenge",
+        "Skills can be queried by domain and difficulty level"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Build an XP and leveling system that tracks user progress, awards XP points for completing lessons, exercises, quizzes, and challenges, calculates user level based on total XP earned, and maintains a daily streak counter that increments when users complete activities on consecutive days",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "XP system, Level progression",
+          "Daily streak",
+          "XP Level bar"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users earn XP for completing skill activities",
+        "User level is calculated based on total XP with clear level thresholds",
+        "Daily streak counter tracks consecutive days of activity",
+        "Streak resets if user misses a day",
+        "XP and level data persists in user profile"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement skill completion tracking that records when users complete individual lessons, exercises, quizzes, and projects within each skill, calculates overall skill completion percentage, and stores this progress data in the user profile",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "Skill completion tracking",
+          "Progress tracking",
+          "Skill completion %"
+        ]
+      },
+      "acceptanceCriteria": [
+        "System tracks completion status for each component of every skill",
+        "Completion percentage is calculated per skill",
+        "Overall platform completion percentage is calculated across all skills",
+        "Progress data is retrievable per user"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Create a job readiness percentage calculator that analyzes completed skills against predefined career paths and job requirements, identifies skill gaps for target roles at high technology companies, and provides a numerical readiness score (0-100%) based on skill mastery and completeness",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "Job readiness percentage calculation",
+          "Career Engine: Job readiness %, Skill gap analysis, Recommended next skills",
+          "level to get job in high technology companies"
+        ]
+      },
+      "acceptanceCriteria": [
+        "System calculates job readiness percentage for each user",
+        "Readiness score is based on completed skills and their relevance to tech industry roles",
+        "Skill gap analysis identifies missing skills for career advancement",
+        "Readiness percentage updates as users complete more skills"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Build a certificate generation system that creates verified certificates when users complete skills, includes unique verification IDs for each certificate, stores certificate metadata (skill name, completion date, verification ID, user identity) in the backend, and provides a certificate verification lookup function",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "Certificate Engine: Auto-generate PDF, Unique verification ID",
+          "Earn verified certificates"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Certificates are generated upon skill completion",
+        "Each certificate has a unique verification ID",
+        "Certificate data is stored and retrievable by verification ID",
+        "Users can view all their earned certificates in their profile"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Implement a career path recommendation engine that suggests next skills to learn based on user's current progress, completed skills, selected career domain, and job readiness gaps. Recommendations should prioritize skills that improve job readiness in the user's target domain",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "Career path recommendations",
+          "AI-based skill recommendations",
+          "Recommended next skills",
+          "Recommended skills"
+        ]
+      },
+      "acceptanceCriteria": [
+        "System generates personalized skill recommendations for each user",
+        "Recommendations are based on completed skills and career goals",
+        "Recommendations prioritize skills that fill job readiness gaps",
+        "Users can retrieve their recommended skills list"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Create a landing page with a hero section featuring the platform tagline 'Learn. Build. Prove. Get Hired.', an overview of career paths across the 5 skill domains, visual preview of key features (skill catalog, XP system, certificates), and prominent 'Start Learning' call-to-action button that navigates to the dashboard or registration",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "🌟 Landing Page: Hero section, Career paths preview, Testimonials, 'Start Learning' CTA",
+          "Tagline: > 'Learn. Build. Prove. Get Hired.'"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Landing page displays hero section with platform tagline",
+        "Career paths for all 5 domains are visually previewed",
+        "Start Learning CTA is prominent and functional",
+        "Page design is modern and engaging"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Build a comprehensive dashboard that displays user's current XP and level with a visual progress bar, daily streak counter, overall skill completion percentage, job readiness meter showing percentage toward career goals, and a section showing recommended next skills to learn",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "📊 Dashboard: XP Level bar, Daily streak, Skill completion %, Recommended skills, Job readiness meter"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dashboard shows XP level with visual progress bar",
+        "Daily streak is displayed prominently",
+        "Overall skill completion percentage is visible",
+        "Job readiness meter shows current percentage",
+        "Recommended skills section displays personalized suggestions",
+        "All metrics update in real-time based on user progress"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Create a skills catalog page that displays all available skills as cards with filtering options by difficulty level (Beginner/Intermediate/Advanced), career domain (AI & Data Science, Software Development, Game Development, Cybersecurity, Robotics & IoT), and popularity. Each skill card must show skill title, difficulty badge, estimated duration, XP reward, and a 'Start Skill' button",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "📚 Skills Page: Filter by: Beginner / Intermediate / Advanced, Career Path, Popularity. Skill Card: Difficulty, Duration, XP reward, 'Start Skill' button"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Skills catalog displays all skills as cards",
+        "Filters work for difficulty, domain, and popularity",
+        "Each card shows difficulty, duration, XP reward",
+        "Start Skill button navigates to the learning screen",
+        "Filtering updates the displayed skills in real-time"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Build interactive skill learning screens that display lesson content (text/video format), include a code editor section for practice challenges, provide a notes section for users to write and save personal notes, show practice exercises with interactive submission, and include a quiz button to launch skill assessments. Track completion of each section and update user progress",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "🧠 Skill Learning Screen: Video / Text lesson, Code editor, Notes section, Practice challenge, Quiz button"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Learning screen displays lesson content clearly",
+        "Code editor allows users to write and test code",
+        "Notes section saves user notes per skill",
+        "Practice exercises are interactive and submittable",
+        "Quiz button launches assessment interface",
+        "Completion status updates as users progress through sections"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Create a user profile page that displays all completed skills with completion dates, earned badges and achievements organized by category, generated certificates with verification IDs and download options, and a public portfolio link showing the user's skill achievements",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "🏆 Profile Page: Skills completed, Badges earned, Certificates, Portfolio link"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Profile page lists all completed skills with dates",
+        "Badges are displayed with visual icons",
+        "Certificates are viewable with verification IDs",
+        "Portfolio section showcases user achievements",
+        "Profile is accessible to authenticated users"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Implement a quiz and assessment engine that presents multiple-choice or coding challenge questions for each skill, calculates scores based on correct answers, tracks weak areas where users scored poorly, stores quiz results in user progress data, and awards XP upon quiz completion",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "Assessment Engine: Quiz logic, Score calculation, Weak area detection",
+          "Skill Quiz",
+          "Quiz engine"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Quiz interface presents questions for each skill",
+        "Scoring system calculates results accurately",
+        "Weak areas are identified based on incorrect answers",
+        "Quiz results are stored in user progress",
+        "XP is awarded upon quiz completion"
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Design the entire UI with a modern dark mode theme, smooth animations using Tailwind CSS, gamified elements inspired by Duolingo (progress bars, streaks, rewards), professional layout inspired by Coursera (clean cards, structured content), and minimalist aesthetic inspired by GitHub profiles (clear typography, ample whitespace). Ensure consistent visual identity across all pages",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "UI should look like a mix of: Duolingo gamification, Coursera professionalism, GitHub profile minimalism",
+          "Dark mode theme",
+          "Modern dashboard UI with animations"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dark mode theme is applied consistently across all pages",
+        "Animations enhance user experience without being distracting",
+        "Gamification elements (XP bars, streaks, badges) are visually engaging",
+        "Professional layout maintains clarity and usability",
+        "Minimalist design uses whitespace effectively",
+        "Visual identity is cohesive throughout the platform"
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "text": "Generate a hero background image for the landing page featuring abstract technology and learning themes with vibrant gradients in a modern, inspiring style (hero-bg.dim_1920x1080.png)",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "🌟 Landing Page: Hero section"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Hero background image is generated and placed in frontend/public/assets/generated/",
+        "Image fits the landing page hero section dimensions",
+        "Visual style matches the modern, professional aesthetic"
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "text": "Generate skill domain icon illustrations for each of the 5 domains: AI & Data Science (ai-icon.dim_256x256.png), Software Development (software-icon.dim_256x256.png), Game Development (game-icon.dim_256x256.png), Cybersecurity (security-icon.dim_256x256.png), and Robotics & IoT (robotics-icon.dim_256x256.png). Icons should be modern, minimalist, and visually distinct",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "🧠 Skill Domains (Phase 1 – 150 Skills)",
+          "Career paths preview"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All 5 domain icons are generated and stored in frontend/public/assets/generated/",
+        "Icons are visually distinct and recognizable",
+        "Icons follow a consistent design style",
+        "Icons are used in the skills catalog and career paths sections"
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "text": "Generate badge illustrations for user achievements: Beginner Badge (badge-beginner.dim_128x128.png), Intermediate Badge (badge-intermediate.dim_128x128.png), Advanced Badge (badge-advanced.dim_128x128.png), Streak Master Badge for 30-day streaks (badge-streak.dim_128x128.png), and Certificate Master Badge for completing 10 skills (badge-certified.dim_128x128.png). Badges should have a trophy or medal aesthetic with distinct colors",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "Badges earned",
+          "🏆 Profile Page: Skills completed, Badges earned, Certificates, Portfolio link"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All 5 badge images are generated and stored in frontend/public/assets/generated/",
+        "Badges have a trophy or medal aesthetic",
+        "Each badge has distinct colors for easy recognition",
+        "Badges are displayed in user profiles and achievement sections"
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "text": "Render all generated images (hero background, skill domain icons, and achievement badges) as static assets stored in frontend/public/assets/generated/ and reference them appropriately in the landing page, skills catalog, dashboard, and profile pages",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All generated images are stored in frontend/public/assets/generated/",
+        "Images are correctly referenced in components",
+        "Images load properly on their respective pages",
+        "Image paths follow the static asset convention"
+      ]
+    }
+  ],
+  "constraints": [
+    "Use Internet Identity for authentication instead of JWT",
+    "Backend must use Motoko with stable storage, not Node.js/MongoDB",
+    "Frontend must use React with TypeScript and Tailwind CSS",
+    "All user data and progress must persist in the backend canister",
+    "Skills catalog must contain at least 100 skills across the 5 specified domains",
+    "XP and leveling system must be consistent and based on defined thresholds",
+    "Certificate verification IDs must be unique and cryptographically secure"
+  ],
+  "nonGoals": [
+    "Integration with OpenAI API or other external AI services",
+    "PDF certificate file generation (store certificate data only)",
+    "Video hosting or streaming infrastructure",
+    "Real-time multiplayer features",
+    "External database connections",
+    "Third-party authentication providers beyond Internet Identity",
+    "Payment processing or subscription management",
+    "Email notification system",
+    "Mobile app development",
+    "Implementing all 150 skills in initial build (100+ is sufficient for MVP)"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Abstract technology and learning themed hero background with vibrant gradients in a modern, inspiring style (hero-bg.dim_1920x1080.png)",
+      "Modern minimalist AI & Data Science domain icon illustration (ai-icon.dim_256x256.png)",
+      "Modern minimalist Software Development domain icon illustration (software-icon.dim_256x256.png)",
+      "Modern minimalist Game Development domain icon illustration (game-icon.dim_256x256.png)",
+      "Modern minimalist Cybersecurity domain icon illustration (security-icon.dim_256x256.png)",
+      "Modern minimalist Robotics & IoT domain icon illustration (robotics-icon.dim_256x256.png)",
+      "Trophy-style Beginner Badge with distinct color (badge-beginner.dim_128x128.png)",
+      "Trophy-style Intermediate Badge with distinct color (badge-intermediate.dim_128x128.png)",
+      "Trophy-style Advanced Badge with distinct color (badge-advanced.dim_128x128.png)",
+      "Trophy-style Streak Master Badge for 30-day streaks with distinct color (badge-streak.dim_128x128.png)",
+      "Trophy-style Certificate Master Badge for completing 10 skills with distinct color (badge-certified.dim_128x128.png)"
+    ],
+    "edits": []
+  }
+}

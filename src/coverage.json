@@ -1,0 +1,357 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-21T09:26:14.712Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 18,
+    "implemented": 9,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Create a user authentication system using Internet Identity that allows users to register, login, and maintain persistent profiles across sessions",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/lib/authClient.ts",
+          "frontend/src/contexts/AuthContext.tsx",
+          "frontend/src/components/auth/LoginButton.tsx",
+          "frontend/src/components/auth/ProtectedRoute.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-10",
+        "summary": "Create a skills catalog page that displays all available skills as cards with filtering options by difficulty level (Beginner/Intermediate/Advanced), career domain (AI & Data Science, Software Development, Game Development, Cybersecurity, Robotics & IoT), and popularity. Each skill card must show skill title, difficulty badge, estimated duration, XP reward, and a 'Start Skill' button",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/SkillsCatalog.tsx",
+          "frontend/src/components/skills/SkillCard.tsx",
+          "frontend/src/components/skills/SkillFilters.tsx",
+          "frontend/src/hooks/useSkills.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/SkillsCatalog.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-11",
+        "summary": "Build interactive skill learning screens that display lesson content (text/video format), include a code editor section for practice challenges, provide a notes section for users to write and save personal notes, show practice exercises with interactive submission, and include a quiz button to launch skill assessments. Track completion of each section and update user progress",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/SkillLearning.tsx",
+          "frontend/src/components/learning/LessonContent.tsx",
+          "frontend/src/components/learning/CodeEditor.tsx",
+          "frontend/src/components/learning/NotesSection.tsx",
+          "frontend/src/components/learning/PracticeExercise.tsx",
+          "frontend/src/components/learning/QuizLauncher.tsx",
+          "frontend/src/components/learning/ProgressTracker.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/SkillLearning.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-12",
+        "summary": "Create a user profile page that displays all completed skills with completion dates, earned badges and achievements organized by category, generated certificates with verification IDs and download options, and a public portfolio link showing the user's skill achievements",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/Profile.tsx",
+          "frontend/src/components/profile/CompletedSkillsList.tsx",
+          "frontend/src/components/profile/BadgesDisplay.tsx",
+          "frontend/src/components/profile/CertificatesSection.tsx",
+          "frontend/src/components/profile/PortfolioLink.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/Profile.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-13",
+        "summary": "Implement a quiz and assessment engine that presents multiple-choice or coding challenge questions for each skill, calculates scores based on correct answers, tracks weak areas where users scored poorly, stores quiz results in user progress data, and awards XP upon quiz completion",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/QuizAssessment.tsx",
+          "frontend/src/components/quiz/QuestionCard.tsx",
+          "frontend/src/components/quiz/QuizResults.tsx",
+          "frontend/src/components/quiz/QuizProgress.tsx",
+          "frontend/src/hooks/useQuiz.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/QuizAssessment.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-14",
+        "summary": "Design the entire UI with a modern dark mode theme, smooth animations using Tailwind CSS, gamified elements inspired by Duolingo (progress bars, streaks, rewards), professional layout inspired by Coursera (clean cards, structured content), and minimalist aesthetic inspired by GitHub profiles (clear typography, ample whitespace). Ensure consistent visual identity across all pages",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/components/ui/ProgressBar.tsx",
+          "frontend/src/components/ui/Badge.tsx",
+          "frontend/src/components/ui/Card.tsx",
+          "frontend/src/components/layout/Layout.tsx",
+          "frontend/src/components/layout/Navigation.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/components/layout/Layout.tsx",
+          "frontend/src/components/layout/Navigation.tsx"
+        ]
+      },
+      {
+        "id": "REQ-15",
+        "summary": "Generate a hero background image for the landing page featuring abstract technology and learning themes with vibrant gradients in a modern, inspiring style (hero-bg.dim_1920x1080.png)",
+        "status": "missing",
+        "plannedFiles": [
+          "frontend/src/components/landing/HeroSection.tsx"
+        ],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-16",
+        "summary": "Generate skill domain icon illustrations for each of the 5 domains: AI & Data Science (ai-icon.dim_256x256.png), Software Development (software-icon.dim_256x256.png), Game Development (game-icon.dim_256x256.png), Cybersecurity (security-icon.dim_256x256.png), and Robotics & IoT (robotics-icon.dim_256x256.png). Icons should be modern, minimalist, and visually distinct",
+        "status": "missing",
+        "plannedFiles": [
+          "frontend/src/components/landing/CareerPathsPreview.tsx",
+          "frontend/src/components/skills/SkillCard.tsx"
+        ],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-17",
+        "summary": "Generate badge illustrations for user achievements: Beginner Badge (badge-beginner.dim_128x128.png), Intermediate Badge (badge-intermediate.dim_128x128.png), Advanced Badge (badge-advanced.dim_128x128.png), Streak Master Badge for 30-day streaks (badge-streak.dim_128x128.png), and Certificate Master Badge for completing 10 skills (badge-certified.dim_128x128.png). Badges should have a trophy or medal aesthetic with distinct colors",
+        "status": "missing",
+        "plannedFiles": [
+          "frontend/src/components/profile/BadgesDisplay.tsx",
+          "frontend/src/components/dashboard/DailyStreakCard.tsx"
+        ],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-18",
+        "summary": "Render all generated images (hero background, skill domain icons, and achievement badges) as static assets stored in frontend/public/assets/generated/ and reference them appropriately in the landing page, skills catalog, dashboard, and profile pages",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/lib/assetPaths.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/lib/assetPaths.ts"
+        ]
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Implement a comprehensive skills catalog with 100+ skills organized across 5 domains: AI & Data Science (Python, NumPy, Pandas, Machine Learning, Deep Learning, NLP, Computer Vision, MLOps), Software Development (HTML/CSS, JavaScript, React, Node.js, Databases, APIs, System Design), Game Development (C++, Unity, Unreal, Physics engines, Multiplayer systems), Cybersecurity (Networking basics, Ethical hacking, Cryptography, Web security), and Robotics & IoT (Arduino, Sensors, Embedded C, IoT Systems). Each skill must include title, description, domain, difficulty level (beginner/intermediate/advanced), estimated duration, XP reward value, and content structure with micro lessons, practice exercises, mini project, skill quiz, and final challenge",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Build an XP and leveling system that tracks user progress, awards XP points for completing lessons, exercises, quizzes, and challenges, calculates user level based on total XP earned, and maintains a daily streak counter that increments when users complete activities on consecutive days",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-4",
+        "summary": "Implement skill completion tracking that records when users complete individual lessons, exercises, quizzes, and projects within each skill, calculates overall skill completion percentage, and stores this progress data in the user profile",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-5",
+        "summary": "Create a job readiness percentage calculator that analyzes completed skills against predefined career paths and job requirements, identifies skill gaps for target roles at high technology companies, and provides a numerical readiness score (0-100%) based on skill mastery and completeness",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-6",
+        "summary": "Build a certificate generation system that creates verified certificates when users complete skills, includes unique verification IDs for each certificate, stores certificate metadata (skill name, completion date, verification ID, user identity) in the backend, and provides a certificate verification lookup function",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-7",
+        "summary": "Implement a career path recommendation engine that suggests next skills to learn based on user's current progress, completed skills, selected career domain, and job readiness gaps. Recommendations should prioritize skills that improve job readiness in the user's target domain",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-8",
+        "summary": "Create a landing page with a hero section featuring the platform tagline 'Learn. Build. Prove. Get Hired.', an overview of career paths across the 5 skill domains, visual preview of key features (skill catalog, XP system, certificates), and prominent 'Start Learning' call-to-action button that navigates to the dashboard or registration",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/LandingPage.tsx",
+          "frontend/src/components/landing/HeroSection.tsx",
+          "frontend/src/components/landing/CareerPathsPreview.tsx",
+          "frontend/src/components/landing/FeaturesOverview.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/LandingPage.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-9",
+        "summary": "Build a comprehensive dashboard that displays user's current XP and level with a visual progress bar, daily streak counter, overall skill completion percentage, job readiness meter showing percentage toward career goals, and a section showing recommended next skills to learn",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/Dashboard.tsx",
+          "frontend/src/components/dashboard/XPLevelCard.tsx",
+          "frontend/src/components/dashboard/DailyStreakCard.tsx",
+          "frontend/src/components/dashboard/SkillCompletionCard.tsx",
+          "frontend/src/components/dashboard/JobReadinessMeter.tsx",
+          "frontend/src/components/dashboard/RecommendedSkills.tsx",
+          "frontend/src/hooks/useUserProgress.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/Dashboard.tsx",
+          "frontend/src/App.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "build-request.json",
+    "build-template/Dockerfile",
+    "build-template/LICENSE",
+    "build-template/README.md",
+    "build-template/deploy.sh",
+    "build-template/icp.yaml",
+    "build-template/package.json",
+    "build-template/pnpm-lock.yaml",
+    "build-template/pnpm-workspace.yaml",
+    "build-template/scripts/prune-unused-images.js",
+    "build-template/scripts/resize-images.js",
+    "build-template/src/backend/canister.yaml",
+    "build-template/src/backend/system-idl/aaaaa-aa.did",
+    "build-template/src/frontend/canister.yaml",
+    "build-template/src/frontend/components.json",
+    "build-template/src/frontend/env.json",
+    "build-template/src/frontend/eslint-rules/no-bigint-in-query-keys.js",
+    "build-template/src/frontend/eslint-rules/require-internet-identity-provider.js",
+    "build-template/src/frontend/eslint.config.js",
+    "build-template/src/frontend/package.json",
+    "build-template/src/frontend/postcss.config.js",
+    "build-template/src/frontend/src/components/ui/accordion.tsx",
+    "build-template/src/frontend/src/components/ui/alert-dialog.tsx",
+    "build-template/src/frontend/src/components/ui/alert.tsx",
+    "build-template/src/frontend/src/components/ui/aspect-ratio.tsx",
+    "build-template/src/frontend/src/components/ui/avatar.tsx",
+    "build-template/src/frontend/src/components/ui/badge.tsx",
+    "build-template/src/frontend/src/components/ui/breadcrumb.tsx",
+    "build-template/src/frontend/src/components/ui/button.tsx",
+    "build-template/src/frontend/src/components/ui/calendar.tsx",
+    "build-template/src/frontend/src/components/ui/card.tsx",
+    "build-template/src/frontend/src/components/ui/carousel.tsx",
+    "build-template/src/frontend/src/components/ui/chart.tsx",
+    "build-template/src/frontend/src/components/ui/checkbox.tsx",
+    "build-template/src/frontend/src/components/ui/collapsible.tsx",
+    "build-template/src/frontend/src/components/ui/command.tsx",
+    "build-template/src/frontend/src/components/ui/context-menu.tsx",
+    "build-template/src/frontend/src/components/ui/dialog.tsx",
+    "build-template/src/frontend/src/components/ui/drawer.tsx",
+    "build-template/src/frontend/src/components/ui/dropdown-menu.tsx",
+    "build-template/src/frontend/src/components/ui/form.tsx",
+    "build-template/src/frontend/src/components/ui/hover-card.tsx",
+    "build-template/src/frontend/src/components/ui/input-otp.tsx",
+    "build-template/src/frontend/src/components/ui/input.tsx",
+    "build-template/src/frontend/src/components/ui/label.tsx",
+    "build-template/src/frontend/src/components/ui/menubar.tsx",
+    "build-template/src/frontend/src/components/ui/navigation-menu.tsx",
+    "build-template/src/frontend/src/components/ui/pagination.tsx",
+    "build-template/src/frontend/src/components/ui/popover.tsx",
+    "build-template/src/frontend/src/components/ui/progress.tsx",
+    "build-template/src/frontend/src/components/ui/radio-group.tsx",
+    "build-template/src/frontend/src/components/ui/resizable.tsx",
+    "build-template/src/frontend/src/components/ui/scroll-area.tsx",
+    "build-template/src/frontend/src/components/ui/select.tsx",
+    "build-template/src/frontend/src/components/ui/separator.tsx",
+    "build-template/src/frontend/src/components/ui/sheet.tsx",
+    "build-template/src/frontend/src/components/ui/sidebar.tsx",
+    "build-template/src/frontend/src/components/ui/skeleton.tsx",
+    "build-template/src/frontend/src/components/ui/slider.tsx",
+    "build-template/src/frontend/src/components/ui/sonner.tsx",
+    "build-template/src/frontend/src/components/ui/switch.tsx",
+    "build-template/src/frontend/src/components/ui/table.tsx",
+    "build-template/src/frontend/src/components/ui/tabs.tsx",
+    "build-template/src/frontend/src/components/ui/textarea.tsx",
+    "build-template/src/frontend/src/components/ui/toggle-group.tsx",
+    "build-template/src/frontend/src/components/ui/toggle.tsx",
+    "build-template/src/frontend/src/components/ui/tooltip.tsx",
+    "build-template/src/frontend/src/hooks/use-mobile.tsx",
+    "build-template/src/frontend/src/lib/utils.ts",
+    "build-template/src/frontend/tsconfig.json",
+    "build-template/src/frontend/vite.config.js",
+    "build-template/tsconfig.json",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/public/assets/generated/ai-icon.dim_256x256.png",
+    "frontend/public/assets/generated/badge-advanced.dim_128x128.png",
+    "frontend/public/assets/generated/badge-beginner.dim_128x128.png",
+    "frontend/public/assets/generated/badge-certified.dim_128x128.png",
+    "frontend/public/assets/generated/badge-intermediate.dim_128x128.png",
+    "frontend/public/assets/generated/badge-streak.dim_128x128.png",
+    "frontend/public/assets/generated/game-icon.dim_256x256.png",
+    "frontend/public/assets/generated/hero-bg.dim_1920x1080.png",
+    "frontend/public/assets/generated/robotics-icon.dim_256x256.png",
+    "frontend/public/assets/generated/security-icon.dim_256x256.png",
+    "frontend/public/assets/generated/software-icon.dim_256x256.png",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/layout/Layout.tsx",
+    "frontend/src/components/layout/Navigation.tsx",
+    "frontend/src/config.ts",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/assetPaths.ts",
+    "frontend/src/lib/initializeSkills.ts",
+    "frontend/src/lib/skillData.ts",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/Dashboard.tsx",
+    "frontend/src/pages/LandingPage.tsx",
+    "frontend/src/pages/Profile.tsx",
+    "frontend/src/pages/QuizAssessment.tsx",
+    "frontend/src/pages/SkillLearning.tsx",
+    "frontend/src/pages/SkillsCatalog.tsx",
+    "frontend/src/ui-summary.json",
+    "frontend/src/utils/StorageClient.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

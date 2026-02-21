@@ -1,0 +1,17 @@
+{
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup, route definitions for all pages (landing, dashboard, skills, learning, quiz, profile), RootComponent wrapper for layout logic, and theme provider integration.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations including fetching skills, user registration, skill progress updates, certificate management, and skill creation with proper query invalidation.",
+  "frontend/src/lib/assetPaths.ts": "Centralized asset path management utility with constants for all generated images (hero background, domain icons, badges) and helper functions to map skill categories to their respective icons and display names.",
+  "frontend/src/lib/skillData.ts": "Initial skill data containing 12 comprehensive skills across all 5 domains with complete lesson structures, using correct enum types for difficulty levels and categories instead of object notation.",
+  "frontend/src/lib/initializeSkills.ts": "Utility function to populate the backend with initial skill data on first load, checking for existing skills before initialization.",
+  "frontend/src/pages/LandingPage.tsx": "Public landing page with hero section featuring background image, career paths preview grid with domain icons, features overview, CTA buttons, and footer with attribution.",
+  "frontend/src/pages/Dashboard.tsx": "Authenticated dashboard displaying user stats (XP/level, daily streak, skill completion, job readiness), progress cards with visual indicators, and recommended skills section with proper enum type handling for skill categories.",
+  "frontend/src/pages/SkillsCatalog.tsx": "Skills catalog page with sidebar filters for difficulty and category, sort controls, responsive grid layout displaying skill cards with metadata, and navigation to individual skill learning screens with correct enum type handling.",
+  "frontend/src/pages/SkillLearning.tsx": "Interactive skill learning interface with tabbed navigation for lessons, exercises, projects, and quizzes, progress tracking, lesson completion toggles, code editor areas, and notes section with proper type casting for skill categories.",
+  "frontend/src/pages/QuizAssessment.tsx": "Quiz assessment interface with question navigation, answer selection, progress tracking, score calculation, results display with pass/fail status, XP rewards, and retry functionality (fixed Tailwind v3 class names).",
+  "frontend/src/pages/Profile.tsx": "User profile page displaying completed skills with dates, earned badges with images, certificates with verification IDs, portfolio sharing link, and copy-to-clipboard functionality.",
+  "frontend/src/components/layout/Layout.tsx": "Main layout wrapper component that renders navigation header and provides consistent structure for authenticated pages using Outlet for nested routes.",
+  "frontend/src/components/layout/Navigation.tsx": "Responsive navigation header with logo, desktop/mobile navigation menus, user avatar dropdown, XP display, and logout functionality with active route highlighting.",
+  "frontend/src/index.css": "Global styles with OKLCH color system for dark mode theme, custom CSS variables for primary purple/blue gradient colors, chart colors, and custom glow animation utilities.",
+  "frontend/tailwind.config.js": "Tailwind configuration with extended color palette using OKLCH values for vibrant purple/blue primary colors, custom animations (pulse-glow), and consistent design tokens for the gamified learning platform."
+}
